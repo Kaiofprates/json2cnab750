@@ -14,6 +14,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -206,8 +207,8 @@ body {
 .chart svg { width: 100%; height: auto; display: block; }
 .chart .barra { fill: var(--azul); transition: fill .15s; }
 .chart .barra:hover { fill: var(--azul-escuro); }
-.chart .rotulo { fill: var(--cinza-texto); font-size: 10px; }
-.chart .valor { fill: var(--texto); font-size: 10px; font-weight: 600; }
+.chart .rotulo { fill: var(--cinza-texto); font-size: 11px; }
+.chart .valor { fill: var(--texto); font-size: 11px; font-weight: 600; }
 
 /* ---------- Rodapé ---------- */
 .rodape { text-align: center; color: var(--cinza-texto); font-size: 13px; padding: 24px; }

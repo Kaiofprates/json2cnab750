@@ -390,26 +390,28 @@
   function renderizarChart(grupos) {
     var box = $("#chart-dia");
     if (!grupos.length) { box.innerHTML = ""; return; }
-    var W = 100, H = 42, pad = 6, gap = 2;
+    var W = 480, H = 130, padX = 12, padTop = 10, padBottom = 22, gap = 8;
+    var areaH = H - padTop - padBottom;
     var max = Math.max.apply(null, grupos.map(function (g) { return g.pago; })) || 1;
     var n = grupos.length;
-    var larg = (W - pad * 2 - gap * (n - 1)) / n;
+    var slot = (W - padX * 2 - gap * (n - 1)) / n;
+    var larg = Math.min(slot, 120);
     var barras = grupos.map(function (g, i) {
-      var alt = (g.pago / max) * (H - 16);
-      var x = pad + i * (larg + gap);
-      var y = H - 6 - alt;
+      var alt = Math.max((g.pago / max) * areaH, 2);
+      var x = padX + i * (slot + gap) + (slot - larg) / 2;
+      var y = H - padBottom - alt;
       var t = "<title>" + escaparHtml(g.rotulo) + ": " + moeda(g.pago) + "</title>";
       return '<rect class="barra" x="' + x.toFixed(2) + '" y="' + y.toFixed(2) +
-        '" width="' + larg.toFixed(2) + '" height="' + Math.max(alt, 0.5).toFixed(2) +
-        '" rx="0.6">' + t + "</rect>";
+        '" width="' + larg.toFixed(2) + '" height="' + alt.toFixed(2) +
+        '" rx="4">' + t + "</rect>";
     }).join("");
     var rotulos = n <= 12 ? grupos.map(function (g, i) {
-      var x = pad + i * (larg + gap) + larg / 2;
-      return '<text class="rotulo" x="' + x.toFixed(2) + '" y="' + (H - 0.5) +
+      var x = padX + i * (slot + gap) + slot / 2;
+      return '<text class="rotulo" x="' + x.toFixed(2) + '" y="' + (H - 5) +
         '" text-anchor="middle">' + escaparHtml(g.rotulo.slice(0, 5)) + "</text>";
     }).join("") : "";
-    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" ' +
-      'style="height:120px">' + barras + rotulos + "</svg>";
+    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Receita por dia">' +
+      barras + rotulos + "</svg>";
   }
 
   function renderizarTabela(lista) {
